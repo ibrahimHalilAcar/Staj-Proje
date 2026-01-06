@@ -1,0 +1,171 @@
+<Window x:Class="RenkSecici.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Renk Seçici" Height="500" Width="450"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="{StaticResource BackgroundBrush}">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="5" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#357ABD"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#DDD"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+        
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="5,5,5,2"/>
+        </Style>
+    </Window.Resources>
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Başlık -->
+        <TextBlock Grid.Row="0" 
+                   Text="🎨 Renk Seçici" 
+                   FontSize="28" 
+                   FontWeight="Bold"
+                   Foreground="{StaticResource SecondaryBrush}"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,20"/>
+        
+        <!-- Renk Önizleme -->
+        <Border Grid.Row="1" 
+                x:Name="ColorPreviewBorder"
+                Height="150" 
+                CornerRadius="10"
+                BorderThickness="2"
+                BorderBrush="{StaticResource PrimaryBrush}"
+                Background="#000000"
+                Margin="0,0,0,20">
+            <TextBlock x:Name="PreviewTextBlock"
+                       Text="Seçilen Renk" 
+                       FontSize="16"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"/>
+        </Border>
+        
+        <!-- Renk Kodları -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,20">
+            <!-- HEX -->
+            <Label Content="HEX Kodu:" FontWeight="SemiBold"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" 
+                         x:Name="HexTextBox" 
+                         Text="#000000"
+                         IsReadOnly="True"
+                         FontFamily="Consolas"/>
+                <Button Grid.Column="1" 
+                        Content="📋" 
+                        Width="50"
+                        Click="CopyHex_Click"
+                        ToolTip="HEX kodunu kopyala"/>
+            </Grid>
+            
+            <!-- RGB -->
+            <Label Content="RGB Kodu:" FontWeight="SemiBold" Margin="0,15,0,0"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" 
+                         x:Name="RgbTextBox" 
+                         Text="rgb(0, 0, 0)"
+                         IsReadOnly="True"
+                         FontFamily="Consolas"/>
+                <Button Grid.Column="1" 
+                        Content="📋" 
+                        Width="50"
+                        Click="CopyRgb_Click"
+                        ToolTip="RGB kodunu kopyala"/>
+            </Grid>
+            
+            <!-- RGB Değerleri -->
+            <Label Content="RGB Değerleri:" FontWeight="SemiBold" Margin="0,15,0,0"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                    <Label Content="R:" HorizontalAlignment="Center"/>
+                    <TextBox x:Name="RTextBox" Text="0" TextChanged="RgbValue_Changed"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="5,0">
+                    <Label Content="G:" HorizontalAlignment="Center"/>
+                    <TextBox x:Name="GTextBox" Text="0" TextChanged="RgbValue_Changed"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Margin="5,0,0,0">
+                    <Label Content="B:" HorizontalAlignment="Center"/>
+                    <TextBox x:Name="BTextBox" Text="0" TextChanged="RgbValue_Changed"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+        
+        <!-- Butonlar -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+            <Button Content="🎯 Ekrandan Seç" 
+                    Click="PickFromScreen_Click"
+                    Background="{StaticResource AccentBrush}"
+                    Width="180"/>
+            <Button Content="⚙️ Ayarlar" 
+                    Click="OpenSettings_Click"
+                    Background="{StaticResource SecondaryBrush}"
+                    Width="120"/>
+        </StackPanel>
+        
+        <!-- Durum Çubuğu -->
+        <TextBlock Grid.Row="4" 
+                   x:Name="StatusTextBlock"
+                   Text="Hazır" 
+                   HorizontalAlignment="Center"
+                   Foreground="#7F8C8D"
+                   FontSize="12"/>
+    </Grid>
+</Window>
+

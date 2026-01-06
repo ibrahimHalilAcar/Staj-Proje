@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sürükle ve Bırak (Drag and Drop) Örneği</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>Sürükle ve Bırak Arayüzü</h1>
+        <p>
+          HTML5 Drag and Drop API kullanılarak hazırlanmış basit bir örnek.
+          Kartları soldan sağdaki alana veya tekrar sola sürükleyip bırakabilirsiniz.
+        </p>
+      </header>
+
+      <main class="board">
+        <section class="column">
+          <div class="column-header">
+            <h2>Yapılacak</h2>
+            <span class="badge" id="todoCount">3</span>
+          </div>
+          <div class="add-task-container">
+            <button id="addTaskBtn" class="add-btn">+ Yeni Görev Ekle</button>
+          </div>
+          <div class="drop-zone" id="todoZone">
+            <div class="card" draggable="true" data-id="1">
+              <span class="card-text">Kart 1 - HTML yapısını oluştur</span>
+              <button class="delete-btn" onclick="deleteCard(this)">×</button>
+            </div>
+            <div class="card" draggable="true" data-id="2">
+              <span class="card-text">Kart 2 - CSS ile stilleri uygula</span>
+              <button class="delete-btn" onclick="deleteCard(this)">×</button>
+            </div>
+            <div class="card" draggable="true" data-id="3">
+              <span class="card-text">Kart 3 - JavaScript ile etkileşim ekle</span>
+              <button class="delete-btn" onclick="deleteCard(this)">×</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="column">
+          <div class="column-header">
+            <h2>Yapılıyor</h2>
+            <span class="badge" id="doingCount">0</span>
+          </div>
+          <div class="drop-zone" id="doingZone">
+            <span class="placeholder-text">Üzerinde çalışılan kartlar</span>
+          </div>
+        </section>
+
+        <section class="column">
+          <div class="column-header">
+            <h2>Bitti</h2>
+            <span class="badge" id="doneCount">0</span>
+          </div>
+          <div class="drop-zone" id="doneZone">
+            <span class="placeholder-text">Tamamlanan kartlar</span>
+          </div>
+        </section>
+      </main>
+
+      <div class="controls">
+        <button id="resetBoard">Kartları Sıfırla</button>
+      </div>
+
+      <footer class="footer">
+        <p>
+          Bu örnek, sürüklenen elemente
+          <code>draggable="true"</code> eklenerek ve
+          HTML5 Drag and Drop etkinlikleri
+          (<code>dragstart</code>, <code>dragover</code>, <code>drop</code> vb.)
+          kullanılarak hazırlanmıştır.
+        </p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+

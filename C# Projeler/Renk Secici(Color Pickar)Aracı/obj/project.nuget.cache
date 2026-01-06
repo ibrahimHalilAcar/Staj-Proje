@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "/pkh3bSDV4k=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Pc\\Desktop\\Renk Secici(Color Pickar)Aracı\\ColorPicker.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Pc\\.nuget\\packages\\microsoft.win32.systemevents\\8.0.0\\microsoft.win32.systemevents.8.0.0.nupkg.sha512",
+    "C:\\Users\\Pc\\.nuget\\packages\\system.drawing.common\\8.0.0\\system.drawing.common.8.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sipariş Tamamla - E-Ticaret Sitesi</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>🛍️ E-Ticaret</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="index.html#categories">Kategoriler</a></li>
+                    <li><a href="cart.html">Sepet (<span id="cart-count">0</span>)</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <h2 class="section-title">Sipariş Bilgileri</h2>
+            <div class="checkout-container">
+                <div class="checkout-form-section">
+                    <form id="checkout-form">
+                        <div class="form-section">
+                            <h3>İletişim Bilgileri</h3>
+                            <div class="form-group">
+                                <label for="full-name">Ad Soyad *</label>
+                                <input type="text" id="full-name" name="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">E-posta *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Telefon *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Adres Bilgileri</h3>
+                            <div class="form-group">
+                                <label for="address">Adres *</label>
+                                <textarea id="address" name="address" rows="3" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">Şehir *</label>
+                                    <input type="text" id="city" name="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="district">İlçe *</label>
+                                    <input type="text" id="district" name="district" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="postal-code">Posta Kodu *</label>
+                                    <input type="text" id="postal-code" name="postalCode" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Kargo Bilgileri</h3>
+                            <div class="shipping-options">
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="standard" checked>
+                                    <div class="option-content">
+                                        <span class="option-name">Standart Kargo</span>
+                                        <span class="option-price">₺25.00</span>
+                                    </div>
+                                </label>
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="express">
+                                    <div class="option-content">
+                                        <span class="option-name">Hızlı Kargo</span>
+                                        <span class="option-price">₺50.00</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="cart.html" class="btn-back">Geri Dön</a>
+                            <button type="submit" class="btn-submit-order">Siparişi Tamamla</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="checkout-summary-section">
+                    <div class="order-summary-card">
+                        <h3>Sipariş Özeti</h3>
+                        <div id="checkout-items-list">
+                            <!-- Order items will be loaded here -->
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row">
+                            <span>Ara Toplam:</span>
+                            <span id="checkout-subtotal">₺0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Kargo:</span>
+                            <span id="checkout-shipping">₺0.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Toplam:</span>
+                            <span id="checkout-total">₺0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h2>Siparişiniz Alındı!</h2>
+            <p>Sipariş numaranız: <strong id="order-number"></strong></p>
+            <p>Siparişiniz en kısa sürede hazırlanacak ve size ulaştırılacaktır.</p>
+            <a href="index.html" class="btn-back-to-home">Ana Sayfaya Dön</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 E-Ticaret Sitesi. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="lib/jquery/dist/jquery.min.js"></script>
+    <script src="lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<Window x:Class="RenkSecici.ColorPickerOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Renk Seç" 
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        WindowState="Maximized"
+        Cursor="Cross">
+    <Canvas x:Name="OverlayCanvas" Background="#40000000">
+        <TextBlock Canvas.Left="50" 
+                   Canvas.Top="50"
+                   Text="Ekranda bir yere tıklayın (ESC ile iptal)"
+                   FontSize="20"
+                   Foreground="White"
+                   FontWeight="Bold">
+            <TextBlock.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="2"/>
+            </TextBlock.Effect>
+        </TextBlock>
+    </Canvas>
+</Window>
+

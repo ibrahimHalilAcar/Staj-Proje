@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Ticaret Sitesi - Ana Sayfa</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>🛍️ E-Ticaret</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Ana Sayfa</a></li>
+                    <li><a href="#categories">Kategoriler</a></li>
+                    <li><a href="cart.html">Sepet (<span id="cart-count">0</span>)</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Hoş Geldiniz!</h2>
+            <p>En iyi ürünleri keşfedin ve alışveriş yapın</p>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Kategoriler</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-category="elektronik">
+                    <div class="category-icon">📱</div>
+                    <h3>Elektronik</h3>
+                </div>
+                <div class="category-card" data-category="giyim">
+                    <div class="category-icon">👕</div>
+                    <h3>Giyim</h3>
+                </div>
+                <div class="category-card" data-category="ev-yasam">
+                    <div class="category-icon">🏠</div>
+                    <h3>Ev & Yaşam</h3>
+                </div>
+                <div class="category-card" data-category="spor">
+                    <div class="category-icon">⚽</div>
+                    <h3>Spor & Outdoor</h3>
+                </div>
+                <div class="category-card" data-category="kitap">
+                    <div class="category-icon">📚</div>
+                    <h3>Kitap & Kırtasiye</h3>
+                </div>
+                <div class="category-card" data-category="kozmetik">
+                    <div class="category-icon">💄</div>
+                    <h3>Kozmetik</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">Tüm Ürünler</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Tümü</button>
+                <button class="filter-btn" data-filter="elektronik">Elektronik</button>
+                <button class="filter-btn" data-filter="giyim">Giyim</button>
+                <button class="filter-btn" data-filter="ev-yasam">Ev & Yaşam</button>
+                <button class="filter-btn" data-filter="spor">Spor</button>
+                <button class="filter-btn" data-filter="kitap">Kitap</button>
+                <button class="filter-btn" data-filter="kozmetik">Kozmetik</button>
+            </div>
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 E-Ticaret Sitesi. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="lib/jquery/dist/jquery.min.js"></script>
+    <script src="lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
